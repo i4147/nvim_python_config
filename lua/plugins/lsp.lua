@@ -1,8 +1,8 @@
 return {
 	{
-		"neovim/nvim-lspconfig",
+		dir = "~/projects/lua/nvim-lspconfig",
 		event = { "BufReadPre", "BufNewFile" },
-		dependencies = { "saghen/blink.cmp" },
+		dependencies = { { dir = "~/projects/lua/blink.cmp" } },
 		config = function()
 			-- completion capabilities for every server
 			vim.lsp.config("*", {

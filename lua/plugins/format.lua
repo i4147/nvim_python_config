@@ -1,6 +1,6 @@
 return {
 	{
-		"stevearc/conform.nvim",
+		dir = "~/projects/lua/conform.nvim",
 		event = { "BufWritePre" },
 		cmd = { "ConformInfo" },
 		keys = {

@@ -1,6 +1,6 @@
 return {
 	{
-		"Mofiqul/vscode.nvim",
+		dir = "~/projects/lua/vscode.nvim",
 		lazy = false, -- load early so the colorscheme is available
 		priority = 1000, -- before other plugins
 		config = function()

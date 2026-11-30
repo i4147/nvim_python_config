@@ -1,6 +1,6 @@
 return {
 	{
-		"folke/which-key.nvim",
+		dir = "~/projects/lua/which-key.nvim",
 		lazy = true,
 		opts = {},
 	},

@@ -1,11 +1,10 @@
 return {
 	{
-		"saghen/blink.cmp",
-		version = "1.*",
+		dir = "~/projects/lua/blink.cmp",
 		event = "InsertEnter",
 		dependencies = {
-			{ "friendly-snippets", name = "friendly-snippets", dir = "~/projects/lua/friendly-snippets" },
-			{ "LuaSnip", name = "LuaSnip", dir = "~/projects/lua/LuaSnip" },
+			{ dir = "~/projects/lua/friendly-snippets", name = "friendly-snippets" },
+			{ dir = "~/projects/lua/LuaSnip", name = "LuaSnip" },
 		},
 		opts = {
 			keymap = { preset = "enter" }, -- <CR> accept, <C-n>/<C-p> navigate, <C-space> menu/docs

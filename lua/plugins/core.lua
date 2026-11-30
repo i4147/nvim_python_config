@@ -1,15 +1,15 @@
 return {
 
-	{ "nvim-lualine/lualine.nvim", event = "VeryLazy", opts = { options = { globalstatus = true } } },
+	{ dir = "~/projects/lua/lualine.nvim", event = "VeryLazy", opts = { options = { globalstatus = true } } },
 
-	{ "lewis6991/gitsigns.nvim", event = { "BufReadPre", "BufNewFile" }, opts = {} },
+	{ dir = "~/projects/lua/gitsigns.nvim", event = { "BufReadPre", "BufNewFile" }, opts = {} },
 
-	{ "windwp/nvim-autopairs", event = "InsertEnter", opts = {} },
+	{ dir = "~/projects/lua/nvim-autopairs", event = "InsertEnter", opts = {} },
 
 	{
-		"nvim-telescope/telescope.nvim",
+		dir = "~/projects/lua/telescope.nvim",
 		cmd = "Telescope",
-		dependencies = { "nvim-lua/plenary.nvim" },
+		dependencies = { { dir = "~/projects/lua/plenary.nvim" } },
 		keys = {
 			{ "<leader>sf", "<cmd>Telescope find_files<CR>", desc = "Files" },
 			{ "<leader>sg", "<cmd>Telescope live_grep<CR>", desc = "Grep" },
@@ -23,8 +23,7 @@ return {
 
 	-- Treesitter (main branch: requires Neovim 0.11+ and the `tree-sitter` CLI)
 	{
-		"nvim-treesitter/nvim-treesitter",
-		branch = "main",
+		dir = "~/projects/lua/nvim-treesitter",
 		lazy = false,
 		build = ":TSUpdate",
 		config = function()
