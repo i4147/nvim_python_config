@@ -161,9 +161,15 @@ return {
 			vim.fn.sign_define("DapBreakpoint", { text = "●", texthl = "DiagnosticError" })
 			vim.fn.sign_define("DapStopped", { text = "▶", texthl = "DiagnosticOk", linehl = "Visual" })
 
-			-- debugpy installed by Mason; dap-python picks up the project's .venv / $VIRTUAL_ENV
-			local debugpy_python = vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python"
-			require("dap-python").setup(debugpy_python)
+			-- debugpy: prefer a `debugpy-adapter` on PATH, else `uv` (runs debugpy on demand),
+			-- else system python3 (needs `pip install debugpy`). Project venv is used for the debuggee.
+			if vim.fn.executable("debugpy-adapter") == 1 then
+				require("dap-python").setup("debugpy-adapter")
+			elseif vim.fn.executable("uv") == 1 then
+				require("dap-python").setup("uv")
+			else
+				require("dap-python").setup("python3")
+			end
 		end,
 	},
 }

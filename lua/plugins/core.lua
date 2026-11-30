@@ -1,31 +1,10 @@
 return {
-	{
-		"folke/tokyonight.nvim",
-		lazy = false,
-		priority = 1000,
-		config = function()
-			vim.cmd.colorscheme("tokyonight-night")
-		end,
-	},
 
 	{ "nvim-lualine/lualine.nvim", event = "VeryLazy", opts = { options = { globalstatus = true } } },
 
 	{ "lewis6991/gitsigns.nvim", event = { "BufReadPre", "BufNewFile" }, opts = {} },
 
 	{ "windwp/nvim-autopairs", event = "InsertEnter", opts = {} },
-
-	{
-		"folke/which-key.nvim",
-		event = "VeryLazy",
-		opts = {
-			spec = {
-				{ "<leader>s", group = "search" },
-				{ "<leader>d", group = "debug" },
-				{ "<leader>c", group = "code" },
-				{ "<leader>t", group = "toggle" },
-			},
-		},
-	},
 
 	{
 		"nvim-telescope/telescope.nvim",
@@ -51,17 +30,17 @@ return {
 		config = function()
 			require("nvim-treesitter").install({
 				"python",
-				"lua",
-				"vim",
-				"vimdoc",
-				"markdown",
-				"markdown_inline",
-				"toml",
-				"yaml",
-				"json",
-				"bash",
-				"regex",
-				"rst",
+				--				"lua",
+				--				"vim",
+				--				"vimdoc",
+				--				"markdown",
+				--				"markdown_inline",
+				--				"toml",
+				--				"yaml",
+				--				"json",
+				--				"bash",
+				--				"regex",
+				--				"rst",
 			})
 			vim.api.nvim_create_autocmd("FileType", {
 				callback = function(ev)

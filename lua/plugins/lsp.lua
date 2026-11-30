@@ -1,37 +1,33 @@
 return {
-	{ "mason-org/mason.nvim", opts = {} },
-
-	{
-		"WhoIsSethDaniel/mason-tool-installer.nvim",
-		dependencies = { "mason-org/mason.nvim" },
-		opts = {
-			ensure_installed = {
-				--        "ruff",                 -- linter / formatter / LSP
-				--        "ty",                   -- type checker / LSP
-				--        "debugpy",              -- debug adapter
-				--        "lua-language-server",  -- for editing this config
-				--        "stylua",
-			},
-		},
-	},
-
 	{
 		"neovim/nvim-lspconfig",
 		event = { "BufReadPre", "BufNewFile" },
-		dependencies = { "saghen/blink.cmp", "mason-org/mason.nvim" },
+		dependencies = { "saghen/blink.cmp" },
 		config = function()
 			-- completion capabilities for every server
 			vim.lsp.config("*", {
 				capabilities = require("blink.cmp").get_lsp_capabilities(),
 			})
 
-			vim.lsp.config("lua_ls", {
-				settings = { Lua = { diagnostics = { globals = { "vim" } }, workspace = { checkThirdParty = false } } },
-			})
+			--			vim.lsp.config("lua_ls", {
+			--				settings = { Lua = { diagnostics = { globals = { "vim" } }, workspace = { checkThirdParty = false } } },
+			--			})
 
 			-- ty: types, hover, goto-definition, completions. Picks up ./.venv automatically.
 			-- ruff: lint diagnostics + code actions (hover disabled below, ty handles it).
-			vim.lsp.enable({ "ty", "ruff", "lua_ls" })
+			-- Uses the binaries on your PATH; only servers that are installed get enabled.
+			local servers = {
+				ty = "ty",
+				ruff = "ruff",
+				--			  lua_ls = "lua-language-server"
+			}
+			for name, bin in pairs(servers) do
+				if vim.fn.executable(bin) == 1 then
+					vim.lsp.enable(name)
+				else
+					vim.notify(("LSP binary not found on PATH: %s"):format(bin), vim.log.levels.WARN)
+				end
+			end
 
 			vim.api.nvim_create_autocmd("LspAttach", {
 				callback = function(ev)

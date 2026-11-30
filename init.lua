@@ -1,8 +1,10 @@
+-- Python-focused Neovim config (Neovim >= 0.11)
 vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
+vim.g.maplocalleader = " "
 
 local o = vim.opt
 o.number = true
+o.wrap = false
 o.relativenumber = true
 o.signcolumn = "yes"
 o.cursorline = true
@@ -51,6 +53,11 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function() vim.opt_local.colorcolumn = "88" end,
 })
 
+-- Restore terminal cursor shape on exit/suspend (a:ver25 = beam; use a:block or a:hor20 if preferred)
+vim.api.nvim_create_autocmd({ "VimLeave", "VimSuspend" }, {
+  callback = function() vim.opt.guicursor = "a:ver25" end,
+})
+
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -69,4 +76,24 @@ require("lazy").setup({
   install = { colorscheme = { "tokyonight" } },
   checker = { enabled = false },
   change_detection = { notify = false },
+})
+
+
+local dap = require("dap")
+
+vim.keymap.set("n", "<leader>db", dap.toggle_breakpoint, { desc = "Toggle Breakpoint" })
+vim.keymap.set("n", "<leader>dc", dap.continue, { desc = "Start/Continue Debugging" })
+vim.keymap.set("n", "<F1>", dap.step_into, { desc = "Step Into" })
+vim.keymap.set("n", "<F2>", dap.step_over, { desc = "Step Over" })
+vim.keymap.set("n", "<F3>", dap.step_out, { desc = "Step Out" })
+vim.keymap.set("n", "<leader>dr", dap.repl.open, { desc = "Open REPL" })
+vim.keymap.set("n", "<leader>dx", dap.terminate, { desc = "Terminate Session" })
+
+
+
+
+vim.api.nvim_create_autocmd("VimLeave", {
+  callback = function()
+    io.stdout:write("\27[4 q")  -- steady underline
+  end,
 })

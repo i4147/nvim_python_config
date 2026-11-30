@@ -40,6 +40,8 @@ return {
 				-- add "ruff_organize_imports" before "ruff_format" to also sort imports on save
 				python = { "ruff_format" },
 				lua = { "stylua" },
+				sh = { "shfmt" },
+				bash = { "shfmt" },
 			},
 			format_on_save = function()
 				if vim.g.disable_autoformat then
