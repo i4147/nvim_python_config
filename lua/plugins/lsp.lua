@@ -1,6 +1,6 @@
 return {
 	{
-		"neovim/nvim-lspconfig",
+		{ name = "nvim-lspconfig", dir = "~/projects/lua/nvim-lspconfig" },
 		opts = {
 			servers = {
 				pyright = {

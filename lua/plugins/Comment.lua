@@ -1,5 +1,5 @@
 return {
-	"numToStr/Comment.nvim",
+	{ name = "Comment.nvim", dir = "~/projects/lua/Comment.nvim" },
 	event = { "BufReadPost", "BufNewFile" },
 	opts = {
 		toggler = {

@@ -1,6 +1,6 @@
 return {
 	{
-		"nvim-treesitter/nvim-treesitter",
+		{ name = "nvim-treesitter", dir = "~/projects/lua/nvim-treesitter" },
 		lazy = false,
 		build = ":TSUpdate",
 		event = { "BufReadPost", "BufNewFile" },

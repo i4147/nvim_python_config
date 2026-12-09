@@ -1,5 +1,5 @@
 return {
-	"rcarriga/nvim-notify",
+	{ name = "nvim-notify", dir = "~/projects/lua/nvim-notify" },
 	keys = {
 		{
 			"<leader>un",

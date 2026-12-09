@@ -1,11 +1,11 @@
 return {
-	"folke/twilight.nvim",
+	{ name = "twilight.nvim", dir = "~/projects/lua/twilight.nvim" },
 	cmd = { "Twilight", "TwilightEnable", "TwilightDisable" },
 	opts = {
 		dimming = {
-			alpha = 0.25,
-			color = { "Normal", "#ffffff" },
-			term_bg = "#000000",
+			alpha = 0.35,
+			color = { "Normal", "#fefefe" },
+			term_bg = "#131311",
 			inactive = true,
 		},
 		context = 10,

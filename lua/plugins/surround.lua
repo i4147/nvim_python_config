@@ -1,5 +1,5 @@
 return {
-	"kylechui/nvim-surround",
+	{ name = "nvim-surround", dir = "~/projects/lua/nvim-surround" },
 	version = "*",
 	event = "VeryLazy",
 	opts = {},

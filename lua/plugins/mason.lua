@@ -1,6 +1,6 @@
 return {
-	"mason-org/mason.nvim",
-	cmd = "Mason", 
-	lazy = true, 
-	opts = {}, 
+	{ name = "mason.nvim", dir = "~/projects/lua/mason.nvim" },
+	cmd = "Mason",
+	lazy = true,
+	opts = {},
 }

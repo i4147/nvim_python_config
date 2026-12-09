@@ -1,5 +1,5 @@
 return {
-	"karb94/neoscroll.nvim",
+	{ name = "neoscroll.nvim", dir = "~/projects/lua/neoscroll.nvim" },
 	event = "VeryLazy",
 	opts = {
 		easing_function = "quadratic",

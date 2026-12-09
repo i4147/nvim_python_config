@@ -1,5 +1,5 @@
 return {
-	"folke/trouble.nvim",
+	{ name = "trouble.nvim", dir = "~/projects/lua/trouble.nvim" },
 	cmd = { "Trouble", "TroubleToggle" },
 	keys = {
 		{ "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (Trouble)" },

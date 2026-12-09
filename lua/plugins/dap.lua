@@ -1,9 +1,9 @@
 return {
-	"mfussenegger/nvim-dap",
+	dir = "~/projects/lua/nvim-dap",
 	dependencies = {
-		"mfussenegger/nvim-dap-python",
-		"rcarriga/nvim-dap-ui",
-		"theHamsta/nvim-dap-virtual-text",
+		{ dir = "~/projects/lua/nvim-dap-python" },
+		{ dir = "~/projects/lua/nvim-dap-ui" },
+		{ dir = "~/projects/lua/nvim-dap-virtual-text" },
 	},
 	keys = {
 		{ "<leader>d", "", desc = "+debug" },

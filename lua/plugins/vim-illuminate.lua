@@ -1,5 +1,5 @@
 return {
-	"RRethy/vim-illuminate",
+	{ name = "vim-illuminate", dir = "~/projects/lua/vim-illuminate" },
 	event = { "BufReadPost", "BufNewFile" },
 	opts = {
 		delay = 200,

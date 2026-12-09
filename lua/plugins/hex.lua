@@ -5,9 +5,9 @@ return {
 	config = function()
 		require("hex").setup({
 			keymaps = {
-				enable = "<leader>hx", 
-				disable = "<leader>hX", 
-				toggle = "<leader>ht", 
+				enable = "<leader>hx",
+				disable = "<leader>hX",
+				toggle = "<leader>ht",
 			},
 		})
 	end,

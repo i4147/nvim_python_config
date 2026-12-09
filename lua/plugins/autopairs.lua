@@ -1,5 +1,5 @@
 return {
-	"windwp/nvim-autopairs",
+	{ name = "nvim-autopairs", dir = "~/projects/lua/nvim-autopairs" },
 	event = "InsertEnter",
 	opts = {
 		check_ts = true,

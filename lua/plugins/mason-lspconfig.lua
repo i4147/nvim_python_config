@@ -1,8 +1,8 @@
 return {
-	"mason-org/mason-lspconfig.nvim",
-	event = { "BufReadPre", "BufNewFile" }, 
+	{ name = "mason-lspconfig.nvim", dir = "~/projects/lua/mason-lspconfig.nvim" },
+	event = { "BufReadPre", "BufNewFile" },
 	dependencies = {
-		"mason-org/mason.nvim",
+		{ name = "mason.nvim", dir = "~/projects/lua/mason.nvim" },
 	},
 	opts = {
 		ensure_installed = { "pyright", "ruff" },

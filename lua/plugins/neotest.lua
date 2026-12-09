@@ -1,11 +1,11 @@
 return {
-	"nvim-neotest/neotest",
+	{ name = "neotest", dir = "~/projects/lua/neotest" },
 	dependencies = {
-		"nvim-neotest/nvim-nio",
-		"nvim-lua/plenary.nvim",
-		"antoinemadec/FixCursorHold.nvim",
-		"nvim-treesitter/nvim-treesitter",
-		"nvim-neotest/neotest-python",
+		{ name = "nvim-nio", dir = "~/projects/lua/nvim-nio" },
+		{ name = "plenary.nvim", dir = "~/projects/lua/plenary.nvim" },
+		{ name = "FixCursorHold.nvim", dir = "~/projects/lua/FixCursorHold.nvim" },
+		{ name = "nvim-treesitter", dir = "~/projects/lua/nvim-treesitter" },
+		{ name = "neotest-python", dir = "~/projects/lua/neotest-python" },
 	},
 	keys = {
 		{ "<leader>T", "", desc = "+test" },

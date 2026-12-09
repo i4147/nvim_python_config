@@ -1,5 +1,5 @@
 return {
-	"andymass/vim-matchup",
+	{ name = "vim-matchup", dir = "~/projects/lua/vim-matchup" },
 	init = function()
 		vim.g.matchup_treesitter_stopline = 500
 		require("match-up").setup({

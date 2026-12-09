@@ -1,9 +1,9 @@
 return {
-	"nvim-telescope/telescope.nvim",
+	{ name = "telescope.nvim", dir = "~/projects/lua/telescope.nvim" },
 	cmd = "Telescope",
 	dependencies = {
-		"nvim-lua/plenary.nvim",
-		{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+		{ name = "plenary.nvim", dir = "~/projects/lua/plenary.nvim" },
+		{ name = "telescope-fzf-native.nvim", dir = "~/projects/lua/telescope-fzf-native.nvim", build = "make" },
 	},
 	keys = {
 		{ "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find files" },

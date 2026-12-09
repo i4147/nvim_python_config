@@ -1,5 +1,5 @@
 return {
-	"akinsho/bufferline.nvim",
+	{ name = "bufferline.nvim", dir = "~/projects/lua/bufferline.nvim" },
 	event = "VeryLazy",
 	opts = {
 		options = {

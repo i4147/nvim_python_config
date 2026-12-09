@@ -1,5 +1,5 @@
 return {
-	"nvim-lualine/lualine.nvim",
+	{ name = "lualine.nvim", dir = "~/projects/lua/lualine.nvim" },
 	event = "VeryLazy",
 	opts = {
 		options = {

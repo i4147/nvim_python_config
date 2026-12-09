@@ -1,5 +1,5 @@
 return {
-	"lewis6991/gitsigns.nvim",
+	{ name = "gitsigns.nvim", dir = "~/projects/lua/gitsigns.nvim" },
 	event = { "BufReadPost", "BufNewFile" },
 	opts = {
 		signs = {

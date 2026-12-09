@@ -1,6 +1,7 @@
 return {
 	{
-		"lukas-reineke/indent-blankline.nvim",
+		"indent-blankline.nvim",
+		dir = "~/projects/lua/indent-blankline.nvim",
 		main = "ibl",
 		event = { "BufReadPost", "BufNewFile" },
 		opts = {

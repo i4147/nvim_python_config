@@ -1,5 +1,5 @@
 return {
-	"mfussenegger/nvim-lint",
+	{ name = "nvim-lint", dir = "~/projects/lua/nvim-lint" },
 	event = { "BufReadPost", "BufNewFile" },
 	config = function()
 		local lint = require("lint")

@@ -1,5 +1,5 @@
 return {
-	"folke/zen-mode.nvim",
+	{ name = "zen-mode.nvim", dir = "~/projects/lua/zen-mode.nvim" },
 	cmd = "ZenMode",
 	opts = {
 		window = {

@@ -1,5 +1,5 @@
 return {
-	"NvChad/nvim-colorizer.lua",
+	{ name = "nvim-colorizer.lua", dir = "~/projects/lua/nvim-colorizer.lua" },
 	event = { "BufReadPost", "BufNewFile" },
 	opts = {
 		filetypes = { "*", "!lazy" },

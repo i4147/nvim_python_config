@@ -1,10 +1,11 @@
 return {
 	{
-		"saghen/blink.cmp",
+		name = "blink.cmp",
+		dir = "~/projects/lua/blink.cmp",
 		version = "*",
 		dependencies = {
-			{ "LuaSnip", dir = "~/projects/lua/LuaSnip" },
-			{ "friendly-snippets", dir = "~/projects/lua/friendly-snippets" },
+			{ name = "LuaSnip", dir = "~/projects/lua/LuaSnip" },
+			{ name = "friendly-snippets", dir = "~/projects/lua/friendly-snippets" },
 		},
 		opts = function(_, opts)
 			opts.appearance = opts.appearance or {}

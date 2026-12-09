@@ -1,5 +1,5 @@
 return {
-	"kevinhwang91/nvim-bqf",
+	{ name = "nvim-bqf", dir = "~/projects/lua/nvim-bqf" },
 	ft = "qf",
 	opts = {
 		auto_enable = true,

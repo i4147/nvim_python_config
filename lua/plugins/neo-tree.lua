@@ -1,5 +1,5 @@
 return {
-	"nvim-neo-tree/neo-tree.nvim",
+	{ name = "neo-tree.nvim", dir = "~/projects/lua/neo-tree.nvim" },
 	cmd = "Neotree",
 	keys = {
 		{ "<leader>e", "<cmd>Neotree toggle<cr>", desc = "Toggle file explorer" },
