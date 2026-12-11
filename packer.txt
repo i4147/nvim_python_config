@@ -1,0 +1,283 @@
+-- ~/.config/nvim/init.lua  (Neovim >= 0.11, Packer)
+
+-----------------------------------------------------------------------
+-- SWITCHES: change and restart nvim
+-----------------------------------------------------------------------
+local CONFIG = {
+  completion   = "cmp",     -- "cmp" or "blink"
+  type_checker = "pyright", -- "pyright" or "ty"
+}
+
+-----------------------------------------------------------------------
+-- Basic options
+-----------------------------------------------------------------------
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+local o = vim.opt
+o.number = true
+o.relativenumber = true
+o.signcolumn = "yes"
+o.termguicolors = true
+o.expandtab = true
+o.tabstop = 4
+o.shiftwidth = 4
+o.smartindent = true
+o.ignorecase = true
+o.smartcase = true
+o.undofile = true
+o.updatetime = 250
+o.clipboard = "unnamedplus"
+o.completeopt = { "menu", "menuone", "noselect" }
+o.wildmenu = true
+o.wildmode = { "longest:full", "full" }
+o.splitright = true
+o.splitbelow = true
+
+vim.diagnostic.config({
+  virtual_text = { prefix = "●" },
+  severity_sort = true,
+  float = { border = "rounded", source = "if_many" },
+})
+
+-----------------------------------------------------------------------
+-- Bootstrap Packer
+-----------------------------------------------------------------------
+local fn = vim.fn
+local packer_path = fn.stdpath("data") .. "/site/pack/packer/start/packer.nvim"
+local packer_bootstrap = false
+if fn.empty(fn.glob(packer_path)) > 0 then
+  packer_bootstrap = fn.system({
+    "git", "clone", "--depth", "1",
+    "https://github.com/wbthomason/packer.nvim", packer_path,
+  })
+  vim.cmd("packadd packer.nvim")
+end
+
+require("packer").startup(function(use)
+  use("wbthomason/packer.nvim")
+  use("Mofiqul/vscode.nvim") -- VSCode theme
+
+  -- Completion engine (only the chosen one is installed)
+  if CONFIG.completion == "cmp" then
+    use({
+      "hrsh7th/nvim-cmp",
+      requires = {
+        "hrsh7th/cmp-nvim-lsp",
+        "hrsh7th/cmp-buffer",
+        "hrsh7th/cmp-path",
+        "hrsh7th/cmp-cmdline",
+      },
+    })
+  else
+    use("saghen/blink.cmp")
+  end
+
+  -- Debugging
+  use("mfussenegger/nvim-dap")
+  use("mfussenegger/nvim-dap-python")
+
+  if packer_bootstrap then
+    require("packer").sync()
+  end
+end)
+
+-----------------------------------------------------------------------
+-- Theme
+-----------------------------------------------------------------------
+vim.cmd.colorscheme("vscode")
+
+-----------------------------------------------------------------------
+-- Completion
+-----------------------------------------------------------------------
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+
+if CONFIG.completion == "cmp" then
+  local cmp = require("cmp")
+  capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
+
+  cmp.setup({
+    snippet = {
+      expand = function(args) vim.snippet.expand(args.body) end,
+    },
+    mapping = cmp.mapping.preset.insert({
+      ["<C-n>"] = cmp.mapping.select_next_item(),
+      ["<C-p>"] = cmp.mapping.select_prev_item(),
+      ["<C-e>"] = cmp.mapping.abort(),
+      ["<CR>"] = cmp.mapping.confirm({ select = true }),
+      ["<Tab>"] = cmp.mapping.select_next_item(),
+      ["<S-Tab>"] = cmp.mapping.select_prev_item(),
+      ["<C-Space>"] = cmp.mapping.complete(),
+    }),
+    sources = cmp.config.sources({
+      { name = "nvim_lsp" },
+      { name = "path" },
+      { name = "buffer" },
+    }),
+  })
+
+  -- Autocomplete for Ex commands and search
+  cmp.setup.cmdline(":", {
+    mapping = cmp.mapping.preset.cmdline(),
+    sources = cmp.config.sources({ { name = "path" } }, { { name = "cmdline" } }),
+  })
+  cmp.setup.cmdline("/", {
+    mapping = cmp.mapping.preset.cmdline(),
+    sources = { { name = "buffer" } },
+  })
+else
+  require("blink.cmp").setup({
+    keymap = { preset = "default" },
+    fuzzy = { implementation = "lua" }, -- no Rust build required
+    completion = { documentation = { auto_show = true } },
+    sources = { default = { "lsp", "path", "buffer" } },
+    cmdline = { enabled = true }, -- Ex command completion
+  })
+  capabilities = require("blink.cmp").get_lsp_capabilities(capabilities)
+end
+
+-----------------------------------------------------------------------
+-- LSP (Neovim 0.11 native API)
+-----------------------------------------------------------------------
+local root_markers = {
+  "pyproject.toml", "ruff.toml", ".ruff.toml", "setup.py",
+  "setup.cfg", "requirements.txt", ".git",
+}
+
+vim.lsp.config("*", { capabilities = capabilities })
+
+vim.lsp.config("ruff", {
+  cmd = { "ruff", "server" },
+  filetypes = { "python" },
+  root_markers = root_markers,
+})
+
+vim.lsp.config("pyright", {
+  cmd = { "pyright-langserver", "--stdio" },
+  filetypes = { "python" },
+  root_markers = root_markers,
+  settings = { python = { analysis = { typeCheckingMode = "standard" } } },
+})
+
+vim.lsp.config("ty", {
+  cmd = { "ty", "server" },
+  filetypes = { "python" },
+  root_markers = root_markers,
+})
+
+local type_checker = CONFIG.type_checker == "ty" and "ty" or "pyright"
+vim.lsp.enable({ "ruff", type_checker })
+
+-- LSP keymaps, plus turn off ruff hover so pyright/ty hover wins
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client.name == "ruff" then
+      client.server_capabilities.hoverProvider = false
+    end
+    local map = function(keys, fn, desc)
+      vim.keymap.set("n", keys, fn, { buffer = args.buf, desc = desc })
+    end
+    map("gd", vim.lsp.buf.definition, "Go to definition")
+    map("gr", vim.lsp.buf.references, "References")
+    map("gi", vim.lsp.buf.implementation, "Implementation")
+    map("K", vim.lsp.buf.hover, "Hover docs")
+    map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+    map("<leader>ca", vim.lsp.buf.code_action, "Code action")
+    map("[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, "Prev diagnostic")
+    map("]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, "Next diagnostic")
+  end,
+})
+
+-----------------------------------------------------------------------
+-- Ruff: organize imports + format (on save, <leader>f, <leader>i)
+-----------------------------------------------------------------------
+local function ruff_organize_imports(bufnr)
+  local client = vim.lsp.get_clients({ bufnr = bufnr, name = "ruff" })[1]
+  if not client then return end
+  local params = vim.lsp.util.make_range_params(0, client.offset_encoding)
+  params.context = { only = { "source.organizeImports.ruff" }, diagnostics = {} }
+  local res = client:request_sync("textDocument/codeAction", params, 2000, bufnr)
+  for _, action in ipairs((res and res.result) or {}) do
+    if action.edit then
+      vim.lsp.util.apply_workspace_edit(action.edit, client.offset_encoding)
+    end
+  end
+end
+
+local function ruff_format(bufnr)
+  vim.lsp.buf.format({ bufnr = bufnr, name = "ruff", timeout_ms = 2000 })
+end
+
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = "*.py",
+  callback = function(args)
+    ruff_organize_imports(args.buf)
+    ruff_format(args.buf)
+  end,
+})
+
+vim.keymap.set("n", "<leader>f", function() ruff_format(0) end, { desc = "Format (ruff)" })
+vim.keymap.set("n", "<leader>i", function() ruff_organize_imports(0) end, { desc = "Sort imports (ruff)" })
+
+-----------------------------------------------------------------------
+-- Show current buffer errors (ruff + type checker)
+-----------------------------------------------------------------------
+local function show_errors()
+  vim.diagnostic.setloclist({ open = true })
+end
+vim.keymap.set("n", "<C-Space>", show_errors, { desc = "Buffer diagnostics" })
+vim.keymap.set("n", "<C-@>", show_errors, { desc = "Buffer diagnostics (terminal Ctrl+Space)" })
+
+-----------------------------------------------------------------------
+-- Debugging (nvim-dap + debugpy)
+-- pip install debugpy   (inside the venv you use)
+-----------------------------------------------------------------------
+local dap = require("dap")
+local venv = vim.env.VIRTUAL_ENV
+require("dap-python").setup(venv and (venv .. "/bin/python") or "python3")
+
+vim.fn.sign_define("DapBreakpoint", { text = "●", texthl = "DiagnosticError" })
+vim.fn.sign_define("DapStopped", { text = "▶", texthl = "DiagnosticOk" })
+
+-- Start debugging the current file, stop on the first line, then run to the cursor line
+local function debug_from_cursor()
+  if dap.session() then
+    dap.run_to_cursor()
+    return
+  end
+  local key = "run_to_cursor_once"
+  dap.listeners.after.event_stopped[key] = function()
+    dap.listeners.after.event_stopped[key] = nil
+    dap.run_to_cursor()
+  end
+  dap.run({
+    type = "python",
+    request = "launch",
+    name = "Current file",
+    program = vim.fn.expand("%:p"),
+    console = "integratedTerminal",
+    justMyCode = true,
+    stopOnEntry = true,
+  })
+end
+
+local dk = vim.keymap.set
+dk("n", "<F5>", function() dap.continue() end, { desc = "Debug: start / continue" })
+dk("n", "<F10>", dap.step_over, { desc = "Debug: step over" })
+dk("n", "<F11>", dap.step_into, { desc = "Debug: step into" })
+dk("n", "<F12>", dap.step_out, { desc = "Debug: step out" })
+dk("n", "<leader>db", dap.toggle_breakpoint, { desc = "Debug: toggle breakpoint" })
+dk("n", "<leader>dB", function()
+  dap.set_breakpoint(vim.fn.input("Condition: "))
+end, { desc = "Debug: conditional breakpoint" })
+dk("n", "<leader>dr", debug_from_cursor, { desc = "Debug: start here & run to cursor" })
+dk("n", "<leader>dc", dap.run_to_cursor, { desc = "Debug: run to cursor" })
+dk("n", "<leader>dq", dap.terminate, { desc = "Debug: stop" })
+dk("n", "<leader>dR", dap.repl.open, { desc = "Debug: REPL" })
+
+-----------------------------------------------------------------------
+-- Misc
+-----------------------------------------------------------------------
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+vim.keymap.set("n", "<leader>w", "<cmd>write<CR>", { desc = "Save" })
+vim.keymap.set("n", "<leader>q", "<cmd>quit<CR>", { desc = "Quit" })

@@ -1,9 +1,0 @@
-return {
-	{ name = "nvim-lastplace", dir = "~/projects/lua/nvim-lastplace" },
-	enabled = true,
-	opts = {
-		lastplace_ignore_buftype = { "quickfix", "nofile", "help" },
-		lastplace_ignore_filetype = { "gitcommit", "gitrebase", "svn", "hgcommit" },
-		lastplace_open_folds = true,
-	},
-}
