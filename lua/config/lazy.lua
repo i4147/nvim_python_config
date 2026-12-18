@@ -1,30 +1,35 @@
-local CONFIG = require("config.switches")
+local CONFIG = require "config.switches"
 
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
-	vim.fn.system({
-		"git",
-		"clone",
-		"--filter=blob:none",
-		"--branch=stable",
-		"https://github.com/folke/lazy.nvim.git",
-		lazypath,
-	})
+  local out = vim.fn.system {
+    "git",
+    "clone",
+    "--filter=blob:none",
+    "--branch=stable",
+    "https://github.com/folke/lazy.nvim.git",
+    lazypath,
+  }
+  if vim.v.shell_error ~= 0 then error("Error cloning lazy.nvim:\n" .. out) end
 end
 vim.opt.rtp:prepend(lazypath)
 
 local completion_extra = CONFIG.completion == "cmp" and "lazyvim.plugins.extras.coding.nvim-cmp"
-	or "lazyvim.plugins.extras.coding.blink"
+  or "lazyvim.plugins.extras.coding.blink"
 
-require("lazy").setup({
-	spec = {
-		{ "LazyVim/LazyVim", import = "lazyvim.plugins" },
-		{ import = "lazyvim.plugins.extras.lang.python" },
-		{ import = "lazyvim.plugins.extras.dap.core" },
-		{ import = completion_extra },
-		{ import = "plugins" },
-	},
-	defaults = { lazy = false, version = false },
-	install = { colorscheme = { "vscode" } },
-	checker = { enabled = false },
-})
+require("lazy").setup {
+  spec = {
+    { "LazyVim/LazyVim", import = "lazyvim.plugins" },
+    {
+      import = CONFIG.completion == "blink" and "lazyvim.plugins.extras.coding.blink"
+        or "lazyvim.plugins.extras.coding.nvim-cmp",
+    },
+    { import = "lazyvim.plugins.extras.lang.python" },
+    { import = "lazyvim.plugins.extras.dap.core" },
+    { import = "lazyvim.plugins.extras.test.core" },
+    { import = "plugins" },
+  },
+  defaults = { lazy = false, version = false },
+  install = { colorscheme = { "vscode" } },
+  checker = { enabled = false },
+}
