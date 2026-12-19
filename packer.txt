@@ -1,16 +1,8 @@
--- ~/.config/nvim/init.lua  (Neovim >= 0.11, Packer)
-
------------------------------------------------------------------------
--- SWITCHES: change and restart nvim
------------------------------------------------------------------------
+-- ~/.config/nvim/init.lua
 local CONFIG = {
   completion   = "cmp",     -- "cmp" or "blink"
   type_checker = "pyright", -- "pyright" or "ty"
 }
-
------------------------------------------------------------------------
--- Basic options
------------------------------------------------------------------------
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 local o = vim.opt
@@ -39,9 +31,6 @@ vim.diagnostic.config({
   float = { border = "rounded", source = "if_many" },
 })
 
------------------------------------------------------------------------
--- Bootstrap Packer
------------------------------------------------------------------------
 local fn = vim.fn
 local packer_path = fn.stdpath("data") .. "/site/pack/packer/start/packer.nvim"
 local packer_bootstrap = false
@@ -57,7 +46,6 @@ require("packer").startup(function(use)
   use("wbthomason/packer.nvim")
   use("Mofiqul/vscode.nvim") -- VSCode theme
 
-  -- Completion engine (only the chosen one is installed)
   if CONFIG.completion == "cmp" then
     use({
       "hrsh7th/nvim-cmp",
@@ -72,7 +60,6 @@ require("packer").startup(function(use)
     use("saghen/blink.cmp")
   end
 
-  -- Debugging
   use("mfussenegger/nvim-dap")
   use("mfussenegger/nvim-dap-python")
 
@@ -81,14 +68,8 @@ require("packer").startup(function(use)
   end
 end)
 
------------------------------------------------------------------------
--- Theme
------------------------------------------------------------------------
 vim.cmd.colorscheme("vscode")
 
------------------------------------------------------------------------
--- Completion
------------------------------------------------------------------------
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 
 if CONFIG.completion == "cmp" then
@@ -135,9 +116,6 @@ else
   capabilities = require("blink.cmp").get_lsp_capabilities(capabilities)
 end
 
------------------------------------------------------------------------
--- LSP (Neovim 0.11 native API)
------------------------------------------------------------------------
 local root_markers = {
   "pyproject.toml", "ruff.toml", ".ruff.toml", "setup.py",
   "setup.cfg", "requirements.txt", ".git",
@@ -188,9 +166,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
------------------------------------------------------------------------
--- Ruff: organize imports + format (on save, <leader>f, <leader>i)
------------------------------------------------------------------------
 local function ruff_organize_imports(bufnr)
   local client = vim.lsp.get_clients({ bufnr = bufnr, name = "ruff" })[1]
   if not client then return end
@@ -219,19 +194,12 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 vim.keymap.set("n", "<leader>f", function() ruff_format(0) end, { desc = "Format (ruff)" })
 vim.keymap.set("n", "<leader>i", function() ruff_organize_imports(0) end, { desc = "Sort imports (ruff)" })
 
------------------------------------------------------------------------
--- Show current buffer errors (ruff + type checker)
------------------------------------------------------------------------
 local function show_errors()
   vim.diagnostic.setloclist({ open = true })
 end
 vim.keymap.set("n", "<C-Space>", show_errors, { desc = "Buffer diagnostics" })
 vim.keymap.set("n", "<C-@>", show_errors, { desc = "Buffer diagnostics (terminal Ctrl+Space)" })
 
------------------------------------------------------------------------
--- Debugging (nvim-dap + debugpy)
--- pip install debugpy   (inside the venv you use)
------------------------------------------------------------------------
 local dap = require("dap")
 local venv = vim.env.VIRTUAL_ENV
 require("dap-python").setup(venv and (venv .. "/bin/python") or "python3")
@@ -275,9 +243,6 @@ dk("n", "<leader>dc", dap.run_to_cursor, { desc = "Debug: run to cursor" })
 dk("n", "<leader>dq", dap.terminate, { desc = "Debug: stop" })
 dk("n", "<leader>dR", dap.repl.open, { desc = "Debug: REPL" })
 
------------------------------------------------------------------------
--- Misc
------------------------------------------------------------------------
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 vim.keymap.set("n", "<leader>w", "<cmd>write<CR>", { desc = "Save" })
 vim.keymap.set("n", "<leader>q", "<cmd>quit<CR>", { desc = "Quit" })

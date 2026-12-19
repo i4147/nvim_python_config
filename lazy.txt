@@ -3,9 +3,6 @@ local CONFIG = require("config.switches")
 local use_ty = CONFIG.type_checker == "ty"
 local use_blink = CONFIG.completion == "blink"
 
------------------------------------------------------------------------
--- Bootstrap lazy.nvim
------------------------------------------------------------------------
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
   local out = vim.fn.system({
@@ -18,9 +15,6 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
------------------------------------------------------------------------
--- Debug helper: start the current file, stop on entry, run to cursor
------------------------------------------------------------------------
 local function debug_from_cursor()
   local dap = require("dap")
   if dap.session() then
@@ -43,9 +37,6 @@ local function debug_from_cursor()
   })
 end
 
------------------------------------------------------------------------
--- Lazy setup
------------------------------------------------------------------------
 require("lazy").setup({
   spec = {
     -- LazyVim core and extras
