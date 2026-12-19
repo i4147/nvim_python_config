@@ -1,11 +1,9 @@
--- ~/.config/nvim/lua/plugins/completion.lua
 local CONFIG = require("config.switches")
 return {
 	{
 		"hrsh7th/nvim-cmp",
 		dependencies = {
-			{ "LuaSnip", dir = "~/projects/lua/LuaSnip" },
-			--			"L3MON4D3/LuaSnip",
+			{ "L3MON4D3/LuaSnip", dev = true },
 			{ "rafamadriz/friendly-snippets" },
 			{ "garymjr/nvim-snippets" },
 		},
@@ -60,19 +58,14 @@ return {
 	},
 
 	{
-		"blink.cmp",
-		dir = "~/projects/lua/blink.cmp",
+		"saghen/blink.cmp",
+		dev = true,
 		dependencies = {
-			--			"L3MON4D3/LuaSnip",
-			{ "LuaSnip", dir = "~/projects/lua/LuaSnip" },
+			{ "L3MON4D3/LuaSnip", dev = true, lazy = false },
 
-			{ "rafamadriz/friendly-snippets" },
-			{ "garymjr/nvim-snippets" },
+			{ "rafamadriz/friendly-snippets", lazy = false },
+			{ "garymjr/nvim-snippets", lazy = false },
 		},
-		--		dependencies = {
-		--			{ "LuaSnip", dir = "~/projects/lua/LuaSnip", lazy = true },
-		--			{ "friendly-snippets", dir = "~/projects/lua/friendly-snippets", lazy = true },
-		--		},
 		enabled = CONFIG.completion == "blink",
 		opts = function(_, opts)
 			opts.keymap = { preset = "default" }
@@ -85,19 +78,4 @@ return {
 			return opts
 		end,
 	},
-
-	--	{
-	--		"LuaSnip",
-	--		name="LuaSnip",
-	--		dir="~/projects/lua/LuaSnip",
-	--		dependencies = {
-	--			"rafamadriz/friendly-snippets",
-	--			"garymjr/nvim-snippets",
-	--		},
-	--		config = function()
-	--			require("LuaSnip.loaders.from_vscode").lazy_load()
-	--				exclude = { "javascript" },
-	--			}
-	--		end,
-	--	},
 }

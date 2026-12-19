@@ -1,18 +1,15 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-
 vim.g.lazyvim_python_lsp = "ty" or "pyright"
-vim.g.lazyvim_python_ruff = "ruff"
 
+vim.g.lazyvim_python_ruff = "ruff"
 vim.g.loaded_gzip = 1
 vim.g.loaded_tarPlugin = 1
 vim.g.loaded_zipPlugin = 1
 vim.g.loaded_netrwPlugin = 1 -- set this to 0 if you use :Ex for file browsing
-
 local o = vim.opt
-
 o.clipboard = "unnamedplus"
-o.completeopt = { "menu", "menuone", "noselect" }
+o.completeopt = { "menu", "menuone", "noselect" , "popup"}
 o.cursorline = true
 o.expandtab = true
 o.ignorecase = true
@@ -34,10 +31,9 @@ o.updatetime = 250
 o.wildmenu = true
 o.wildmode = { "longest:full", "full" }
 o.wrap = false
-
-vim.diagnostic.config {
-  virtual_text = { spacing = 2, prefix = "●" },
-  severity_sort = true,
-  float = { border = "rounded" },
-  signs = true,
-}
+vim.diagnostic.config({
+	virtual_text = { spacing = 2, prefix = "●" },
+	severity_sort = true,
+	float = { border = "rounded" },
+	signs = true,
+})

@@ -1,7 +1,7 @@
 return {
 	{
 		"nvim-neotest/neotest",
-		optional = true,
+		--		optional = true,
 		dependencies = { "nvim-neotest/neotest-python" },
 		opts = {
 			adapters = {
